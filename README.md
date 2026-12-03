@@ -2,7 +2,23 @@
 
 > **Your client's pages aren't in Google — and Ahrefs charges $99/month to tell you that.**
 > IndexLens scans every URL, names the exact blocker (`noindex`, `robots.txt`, redirect, canonical, dead page), checks live search presence, and hands you a prioritized fix list in minutes.
-> **One command. One-time $29. No subscription.**
+> **This is the free open-source edition: up to 3 URLs per run. No signup, no subscription.**
+
+---
+
+## Free edition vs. Pro
+
+| | **Free (this repo)** | **Pro — $29 one-time** |
+|---|---|---|
+| URLs per run | 3 | Unlimited |
+| Per-URL verdict + fix hint | ✅ | ✅ |
+| Live search presence check | ✅ | ✅ |
+| `report.md` + `report.json` | ✅ | ✅ |
+| CSV export | — | ✅ |
+| Prioritized fix-list export | — | ✅ |
+| Redirect-chain map | — | ✅ |
+
+**Get Pro:** https://baranavi.gumroad.com/l/vmnkiz — one-time $29, no subscription.
 
 ---
 

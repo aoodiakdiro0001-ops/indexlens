@@ -40,6 +40,14 @@ except Exception:  # noqa: BLE001
 USER_AGENT = "IndexLens/1.0 (SEO audit tool)"
 SEARCH_ENDPOINT = "https://html.duckduckgo.com/html/"
 
+# --- Free (open-source) edition -------------------------------------------
+# This repository is the free edition: it audits up to FREE_URL_LIMIT URLs per
+# run. The paid edition removes the limit and adds CSV export plus the
+# prioritized fix-list export.
+FREE_URL_LIMIT = 3
+UPGRADE_URL = "https://baranavi.gumroad.com/l/vmnkiz"
+# --------------------------------------------------------------------------
+
 # --------------------------------------------------------------------------
 # HTML parsing (pure, testable)
 # --------------------------------------------------------------------------
@@ -454,6 +462,12 @@ def main(argv: Optional[List[str]] = None) -> int:
     if not pages:
         print("[!] No page URLs found.", file=sys.stderr)
         return 2
+    if len(pages) > FREE_URL_LIMIT:
+        print(f"[!] Free edition: auditing the first {FREE_URL_LIMIT} of "
+              f"{len(pages)} URLs — limit is {FREE_URL_LIMIT}.")
+        print(f"    Unlimited URLs + CSV export + fix-list export: "
+              f"{UPGRADE_URL}")
+        pages = pages[:FREE_URL_LIMIT]
     print(f"[*] {len(pages)} URL(s) queued. Loading robots.txt...")
     rules = load_robots(pages, timeout=args.timeout)
 
